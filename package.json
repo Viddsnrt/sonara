@@ -1,0 +1,28 @@
+{
+  "name": "sonara",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sonara — radar dini burnout untuk mahasiswa Indonesia (Techcomfest 2027, Sub-Tema 3: Smart Lifestyle & Digital Wellbeing, SDG 3).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/api.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

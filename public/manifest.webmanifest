@@ -1,0 +1,13 @@
+{
+  "name": "Sonara: radar dini burnout mahasiswa",
+  "short_name": "Sonara",
+  "description": "Check-in 30 detik, radar 6 dimensi, dan rencana pemulihan harian untuk mahasiswa.",
+  "lang": "id",
+  "start_url": "/#/radar",
+  "display": "standalone",
+  "background_color": "#E6F4F0",
+  "theme_color": "#12354F",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,5 @@
+# Samakan akhir baris (LF) di Windows maupun macOS/Linux agar diff tidak berantakan.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

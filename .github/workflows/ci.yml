@@ -1,0 +1,38 @@
+# Cek otomatis untuk setiap pull request ke main dan setiap push ke main.
+# Job "build" dijadikan syarat wajib (required status check) di aturan branch main.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tes fungsi server AI
+        run: npm test
+      - name: Build produksi
+        run: npm run build
+
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pengecekan tipe TypeScript
+        run: npm run typecheck

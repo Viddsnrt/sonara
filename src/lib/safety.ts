@@ -20,6 +20,11 @@ export function detectCrisis(text: string): boolean {
   return PATTERNS.some((p) => p.test(text));
 }
 
+/**
+ * Sumber: FAQ Layanan Hotline Healing119.id, Kementerian Kesehatan RI (dicek 13 Desember 2026).
+ * 119 ext 8, gratis, 24 jam, tanpa pendaftaran. Jangan diubah tanpa sumber resmi.
+ * https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/FAQ_Cegah_Bunuh_Diri%2C_Dukung_Kesehatan_Jiwa__Kenali_Layanan_Healing119.id.pdf
+ */
 export const HOTLINE = {
   name: 'Healing119 (Kementerian Kesehatan RI)',
   phoneLabel: '119 ext 8',

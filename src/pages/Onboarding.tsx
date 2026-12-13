@@ -162,13 +162,12 @@ export function Onboarding() {
             <h1 className="quiz-question" tabIndex={-1} data-autofocus key={CBI_ITEMS[index].id}>
               {CBI_ITEMS[index].text}
             </h1>
-            <div className="quiz-options" role="radiogroup" aria-label="Pilihan jawaban">
+            <div className="quiz-options" role="group" aria-label="Pilihan jawaban">
               {CBI_OPTIONS.map((o, i) => (
                 <button
                   key={o.value}
                   type="button"
-                  role="radio"
-                  aria-checked={answers[index] === o.value}
+                  aria-pressed={answers[index] === o.value}
                   className={`quiz-option${answers[index] === o.value ? ' is-on' : ''}`}
                   onClick={() => choose(o.value)}
                 >

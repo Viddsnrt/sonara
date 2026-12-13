@@ -13,9 +13,9 @@
 
 ## Masalah
 
-- **43,4%** pengguna internet Indonesia online 4–6 jam sehari, dan **18,8%** lebih dari 7 jam (Survei APJII 2026). Jam layar yang panjang sering menggeser jam tidur mahasiswa.
+- **43,4%** pengguna internet Indonesia online 4–6 jam sehari, dan **18,8%** 7 jam atau lebih (Survei APJII 2026). Jam layar yang panjang sering menggeser jam tidur mahasiswa.
 - Pada mahasiswa tingkat akhir, sebuah kajian merangkum **69,2%** mengalami stres sedang dan **11,7%** stres berat. Burnout tumbuh dari stres yang dibiarkan menumpuk.
-- Layanan konseling **Healing119** Kemenkes kebanjiran pengakses pada September–Oktober 2026. Banyak orang baru mencari bantuan saat kondisinya sudah berat.
+- Layanan konseling **Healing119** Kemenkes kebanjiran pengakses, sempat sampai 2 ribu kunjungan sehari (detikHealth, 7 Oktober 2026). Banyak orang baru mencari bantuan saat kondisinya sudah berat.
 
 Masalah intinya: **burnout tidak terlihat sampai terlambat.** Mahasiswa jarang punya cara sederhana untuk melihat pola kurang tidur, deadline yang menumpuk, dan menurunnya suasana hati sebelum semuanya runtuh bersamaan.
 
@@ -40,7 +40,7 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 | **Sinyal sonar** | Peringatan dini berbasis aturan: kurang tidur beruntun, tekanan naik, suasana hati turun, deadline menumpuk, isolasi sosial, waktu layar tinggi, skor burnout tinggi. |
 | **Peta arus** | Daftar tugas + estimasi jam. Jam kerja disebar sampai tenggat untuk menunjukkan hari yang melewati batas sehat 5 jam. |
 | **Rencana naik** | 3 langkah kecil per hari, disusun **AI (Gemini)** atau aturan lokal bila AI tidak tersedia. Pengguna bisa melihat persis data yang dikirim ke AI. |
-| **Napas terpandu** | Napas kotak 4-4-4-4 dan hembus panjang 4-6 dengan animasi lingkaran. |
+| **Napas terpandu** | Napas kotak 4-4-4-4 dan embus panjang 4-6 dengan animasi lingkaran. |
 | **Pelampung** | Jalur bantuan: Healing119 (119 ext 8), template pesan ke teman / dosen wali / konselor kampus (salin atau kirim via WhatsApp), grounding 5-4-3-2-1. |
 | **Jaring pengaman** | Deteksi kata kunci krisis di catatan (berjalan di perangkat) langsung menampilkan informasi bantuan. |
 | **Data & privasi** | Tanpa akun. Ekspor/impor JSON, hapus semua data, mode data contoh yang tidak menimpa data asli. |

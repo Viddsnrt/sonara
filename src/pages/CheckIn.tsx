@@ -105,7 +105,7 @@ export function CheckIn() {
               {formatNumber(sleep, 1)} jam
             </output>
           </div>
-          <p className="field-hint">Mahasiswa dewasa muda umumnya butuh 7–9 jam.</p>
+          <p className="field-hint">Orang dewasa muda umumnya butuh tidur 7–9 jam.</p>
         </div>
 
         <div className="range-field">

@@ -58,6 +58,7 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 | **Jaring pengaman** | Deteksi kata kunci krisis di catatan (berjalan di perangkat) langsung menampilkan informasi bantuan. |
 | **Data & privasi** | Tanpa akun. Ekspor/impor JSON, hapus semua data, mode data contoh yang tidak menimpa data asli. |
 | **Pelampung pribadi** | Pesan dari diri sendiri, tiga hal yang membantu, dan dua orang yang bisa dihubungi. Ditulis saat kondisi masih baik, lalu muncul di Radar saat zona turun ke Zona Gelap atau Palung. Hanya tersimpan di perangkat. |
+| **Temuan dari kedalamanmu** | Pola pribadi dari check-in sendiri: kebiasaan mana (tidur cukup, layar sedikit, ngobrol, bergerak, napas) yang paling terasa membantu energi dan suasana hati. Dihitung di perangkat, tanpa AI, dan ikut menentukan langkah pertama Rencana naik yang disusun aturan Sonara. |
 
 ## Privasi & keamanan
 

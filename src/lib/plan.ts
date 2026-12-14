@@ -1,11 +1,14 @@
 import type { AppState, DimKey, Plan, PlanAction } from './types';
 import { computeStatus, currentDims, detectSignals, DIM_LABEL } from './scoring';
 import { diffDays, uid } from './date';
+import { temukanPola, type Temuan } from './temuan';
 
 interface Template {
   title: string;
   detail: string;
   minutes: number;
+  /** Kunci temuan yang didukung langsung oleh langkah ini (lihat temuan.ts). */
+  mendukung?: string;
 }
 
 /** Pustaka langkah kecil per dimensi (dipakai saat AI tidak aktif / tidak tersedia). */
@@ -13,11 +16,11 @@ const LIBRARY: Record<DimKey, Template[]> = {
   energi: [
     { title: 'Isi ulang tenaga dulu', detail: 'Makan berat dan minum segelas air sebelum lanjut belajar. Otak yang lapar lebih cepat lelah.', minutes: 20 },
     { title: 'Tidur siang singkat', detail: 'Rebahan 20 menit dengan alarm. Lebih dari 30 menit justru bikin pusing.', minutes: 20 },
-    { title: 'Jalan kaki keluar ruangan', detail: 'Sepuluh menit di bawah langit terbuka membantu memulihkan fokus.', minutes: 10 },
+    { title: 'Jalan kaki keluar ruangan', detail: 'Sepuluh menit di bawah langit terbuka membantu memulihkan fokus.', minutes: 10, mendukung: 'gerak' },
   ],
   emosi: [
     { title: 'Turunkan beban di kepala ke kertas', detail: 'Tulis 3 hal yang terasa berat hari ini, lalu lingkari satu yang masih bisa kamu kendalikan.', minutes: 5 },
-    { title: 'Napas kotak 2 menit', detail: 'Tarik 4 hitungan, tahan 4, buang 4, tahan 4. Ulangi sampai bahu terasa turun.', minutes: 2 },
+    { title: 'Napas kotak 2 menit', detail: 'Tarik 4 hitungan, tahan 4, buang 4, tahan 4. Ulangi sampai bahu terasa turun.', minutes: 2, mendukung: 'napas' },
     { title: 'Lakukan satu hal kecil yang kamu suka', detail: 'Satu lagu favorit, secangkir teh, atau 10 menit hobi tanpa rasa bersalah.', minutes: 10 },
   ],
   tidur: [
@@ -52,6 +55,19 @@ function dayIndex(today: string): number {
   return Math.abs(diffDays('2026-01-01', today));
 }
 
+/** Langkah yang khusus untuk kebiasaan di temuan, mis. jalan kaki untuk temuan "bergerak". */
+function langkahKhusus(t: Temuan): Template | undefined {
+  return LIBRARY[t.dim].find((x) => x.mendukung === t.key);
+}
+
+/** true bila langkah pertama rencana memang mendukung kebiasaan di temuan. */
+export function rencanaIkutTemuan(plan: Plan, t: Temuan): boolean {
+  const first = plan.actions[0];
+  if (plan.source !== 'lokal' || first?.dim !== t.dim) return false;
+  const khusus = langkahKhusus(t);
+  return !khusus || first.title === khusus.title;
+}
+
 export function buildLocalPlan(state: AppState, today: string): Plan {
   const status = computeStatus(state, today);
   const signals = detectSignals(state, today);
@@ -67,11 +83,18 @@ export function buildLocalPlan(state: AppState, today: string): Plan {
     ranked = ['tidur', 'beban', 'energi', 'emosi', 'koneksi', 'layar'];
   }
 
+  // Kebiasaan yang paling terasa membantu menurut data pengguna sendiri naik ke urutan pertama.
+  // Nama titik terlemah diambil sebelum urutan diubah, supaya ringkasannya tetap benar.
+  const names = ranked.slice(0, 3).map((d) => DIM_LABEL[d].toLowerCase());
+  const terbukti = temukanPola(state, today).temuan[0];
+  if (terbukti) ranked = [terbukti.dim, ...ranked.filter((d) => d !== terbukti.dim)];
+
   const picks = ranked.slice(0, 3);
   const idx = dayIndex(today);
   const actions: PlanAction[] = picks.map((dim, i) => {
     const lib = LIBRARY[dim];
-    const t = lib[(idx + i) % lib.length];
+    const khusus = i === 0 && terbukti ? langkahKhusus(terbukti) : undefined;
+    const t = khusus ?? lib[(idx + i) % lib.length];
     return { id: uid(), title: t.title, detail: t.detail, minutes: t.minutes, dim, done: false };
   });
 
@@ -80,7 +103,6 @@ export function buildLocalPlan(state: AppState, today: string): Plan {
     actions[2] = { id: uid(), ...TALK_ACTION, dim: 'koneksi', done: false };
   }
 
-  const names = picks.map((d) => DIM_LABEL[d].toLowerCase());
   const summary = dims
     ? `Titik terlemahmu saat ini ada di ${names[0]}, ${names[1]}, dan ${names[2]}. Fokus ke tiga langkah kecil ini dulu, bukan semuanya sekaligus.`
     : 'Belum ada check-in terbaru, jadi rencana ini disusun dari pola umum. Lakukan check-in agar rencananya lebih tepat.';

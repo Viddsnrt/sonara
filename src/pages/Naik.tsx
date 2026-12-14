@@ -5,6 +5,7 @@ import { useStore } from '../lib/store';
 import { buildLocalPlan } from '../lib/plan';
 import { buildAiPayload, checkAi, requestAiPlan, type AiAvailability } from '../lib/ai';
 import { computeStatus, detectSignals, DIM_LABEL } from '../lib/scoring';
+import { TemuanTeratas } from '../components/Temuan';
 
 export function Naik() {
   const { state, dispatch, today, toast } = useStore();
@@ -103,6 +104,7 @@ export function Naik() {
             </span>
           </div>
           <p className="plan-summary">{plan.summary}</p>
+          <TemuanTeratas plan={plan} />
           {plan.triggers.length > 0 && (
             <ul className="chips" aria-label="Yang terdeteksi radar">
               {plan.triggers.map((t) => (

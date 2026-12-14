@@ -1,8 +1,11 @@
+import { useEffect } from 'react';
 import { Icon, Logo } from '../components/Icon';
 import { Button, NavButton } from '../components/ui';
 import { useStore } from '../lib/store';
 import { hasAnyData } from '../lib/scoring';
 import { go } from '../lib/router';
+import { tour } from '../lib/tour';
+import '../styles/landing-tur.css';
 
 const FACTS = [
   {
@@ -120,6 +123,17 @@ export function Landing() {
   const { state, loadDemo, toast } = useStore();
   const returning = state.profile.onboarded || hasAnyData(state);
 
+  // Kembali ke beranda di tengah tur berarti tur selesai, supaya tidak muncul lagi saat membuka halaman lain.
+  useEffect(() => tour.end(), []);
+
+  const startTour = () => {
+    const hadReal = !state.demo && hasAnyData(state);
+    loadDemo();
+    tour.start();
+    go('/radar');
+    if (hadReal) toast('Tur memakai data contoh. Datamu sendiri disimpan dan kembali saat kamu keluar.');
+  };
+
   const openDemo = () => {
     const hadReal = !state.demo && hasAnyData(state);
     loadDemo();
@@ -171,10 +185,13 @@ export function Landing() {
                   Ukur kedalamanku
                 </NavButton>
               )}
-              <Button variant="secondary" size="lg" onClick={openDemo}>
-                Coba dengan data contoh
+              <Button variant="secondary" size="lg" icon="putar" onClick={startTour}>
+                Tur 60 detik
               </Button>
             </div>
+            <button type="button" className="l-demo-link" onClick={openDemo}>
+              atau jelajahi sendiri dengan data contoh
+            </button>
             <p className="l-note">
               <Icon name="kunci" size={16} />
               Tanpa akun. Datamu tersimpan di perangkatmu sendiri.

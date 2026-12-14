@@ -46,6 +46,7 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 
 | Fitur | Fungsi |
 |---|---|
+| **Tur 60 detik** | Tur terpandu dari landing yang menyorot fitur utama dengan data contoh. Bisa dijeda, dijalankan dengan keyboard, dan ditutup kapan saja. |
 | **Pindai burnout** | 12 pertanyaan dari *Copenhagen Burnout Inventory – Student Version* (burnout pribadi & burnout karena kuliah). |
 | **Check-in harian** | 7 pertanyaan (energi, suasana hati, tidur, waktu layar hiburan, beban kuliah, koneksi sosial, gerak) dengan pratinjau indeks tekanan secara langsung. |
 | **Radar** | Kedalaman gabungan, radar 6 dimensi, *profil selam* 14 hari (grafik tekanan yang digambar ke bawah seperti grafik penyelam), dan strip jam tidur. |

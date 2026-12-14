@@ -4,6 +4,7 @@ import { useStore } from '../lib/store';
 import { computeStatus, ZONES } from '../lib/scoring';
 import { formatNumber } from '../lib/date';
 import { go } from '../lib/router';
+import { TourOverlay } from './Tour';
 
 interface NavItem {
   to: string;
@@ -116,6 +117,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
           </a>
         ))}
       </nav>
+
+      <TourOverlay />
 
       <div className="toasts" aria-live="polite" aria-atomic="false">
         {toasts.map((t) => (

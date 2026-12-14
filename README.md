@@ -59,8 +59,8 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 - **React 19 + TypeScript + Vite**: tanpa template dan tanpa UI kit. Semua komponen, ikon, logo, dan grafik (SVG) dibuat sendiri oleh tim.
 - **Vercel Functions** (`api/refleksi.js`) untuk memanggil **Gemini API** dari server.
 - Router berbasis hash buatan sendiri, state global dengan `useReducer` + Context, penyimpanan `localStorage` dengan validasi skema.
-- Tipografi: *Plus Jakarta Sans* (Google Fonts), dirancang oleh Tokotype dari Indonesia.
-- Hanya 2 dependensi runtime (`react`, `react-dom`) agar halaman ringan dan cepat dimuat.
+- Tipografi: *Plus Jakarta Sans* (lisensi SIL OFL 1.1), dirancang oleh Tokotype dari Indonesia. File font dibundel ke situs sendiri lewat paket Fontsource, tanpa permintaan ke Google Fonts.
+- Hanya 2 pustaka JavaScript runtime (`react`, `react-dom`) ditambah satu paket font, agar halaman ringan dan cepat dimuat.
 
 ```
 Browser (React SPA)                         Vercel

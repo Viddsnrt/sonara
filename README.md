@@ -52,7 +52,7 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 | **Sinyal sonar** | Peringatan dini berbasis aturan: kurang tidur beruntun, tekanan naik, suasana hati turun, deadline menumpuk, isolasi sosial, waktu layar tinggi, skor burnout tinggi. |
 | **Peta arus** | Daftar tugas + estimasi jam. Jam kerja disebar sampai tenggat untuk menunjukkan hari yang melewati batas sehat 5 jam. |
 | **Rencana naik** | 3 langkah kecil per hari, disusun **AI (Gemini)** atau aturan lokal bila AI tidak tersedia. Pengguna bisa melihat persis data yang dikirim ke AI. |
-| **Napas terpandu** | Napas kotak 4-4-4-4 dan embus panjang 4-6 dengan animasi lingkaran. |
+| **Napas terpandu** | Napas kotak 4-4-4-4 dan embus panjang 4-6 dengan animasi lingkaran dan suara ombak opsional yang mengikuti irama napas (Web Audio, tanpa file suara). |
 | **Pelampung** | Jalur bantuan: Healing119 (119 ext 8), template pesan ke teman / dosen wali / konselor kampus (salin atau kirim via WhatsApp), grounding 5-4-3-2-1. |
 | **Jaring pengaman** | Deteksi kata kunci krisis di catatan (berjalan di perangkat) langsung menampilkan informasi bantuan. |
 | **Data & privasi** | Tanpa akun. Ekspor/impor JSON, hapus semua data, mode data contoh yang tidak menimpa data asli. |

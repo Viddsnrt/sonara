@@ -139,6 +139,13 @@ export function Metodologi() {
       </section>
 
       <section>
+        <h2>Pelampung pribadi</h2>
+        <p>
+          Terinspirasi dari praktik kartu koping (<em>coping card</em>) dan rencana keselamatan dalam psikologi: pegangan disiapkan saat kondisi masih baik, karena saat tertekan seseorang sering sulit mengingat apa yang biasanya membantu dan siapa yang bisa dihubungi. Pengguna menulis pesan untuk dirinya sendiri, tiga hal yang membantu, dan dua orang yang bisa dihubungi. Sonara menampilkannya di Radar saat zona turun ke Zona Gelap atau Palung, atau saat ada sinyal risiko tinggi. Isinya hanya tersimpan di perangkat dan tidak pernah dikirim ke server atau AI.
+        </p>
+      </section>
+
+      <section>
         <h2>Sumber</h2>
         <ol className="sources">
           {SOURCES.map((s) => (

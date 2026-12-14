@@ -1,4 +1,4 @@
-import type { AppState, Assessment, BreathLog, CheckIn, Plan, PlanAction, Profile, Social, Task, DimKey } from './types';
+import type { AppState, Assessment, BreathLog, CheckIn, Lifeline, Plan, PlanAction, Profile, Social, Task, DimKey } from './types';
 import { isDateKey } from './date';
 
 export const STORAGE_KEY = 'sonara:v1';
@@ -17,7 +17,7 @@ export function emptyProfile(): Profile {
 }
 
 export function emptyState(): AppState {
-  return { version: 1, demo: false, profile: emptyProfile(), assessments: [], checkins: [], tasks: [], plan: null, breaths: [] };
+  return { version: 1, demo: false, profile: emptyProfile(), assessments: [], checkins: [], tasks: [], plan: null, breaths: [], lifeline: null };
 }
 
 /* ---------------- validasi ringan agar data rusak/impor asing tidak membuat aplikasi crash ---------------- */
@@ -118,6 +118,20 @@ function cleanBreath(v: unknown): BreathLog | null {
   return { date: v.date, seconds: num(v.seconds, 0, 3600, 0) };
 }
 
+function cleanLifeline(v: unknown): Lifeline | null {
+  if (!isObj(v)) return null;
+  const helps = Array.isArray(v.helps) ? v.helps.map((h) => str(h, 80).trim()).filter(Boolean).slice(0, 3) : [];
+  const contacts = Array.isArray(v.contacts)
+    ? v.contacts
+        .map((c) => (isObj(c) ? { name: str(c.name, 40).trim(), phone: str(c.phone, 20).replace(/[^\d+]/g, '') } : null))
+        .filter((c): c is { name: string; phone: string } => c !== null && c.name !== '')
+        .slice(0, 2)
+    : [];
+  const message = str(v.message, 280).trim();
+  if (!message && !helps.length && !contacts.length) return null;
+  return { helps, contacts, message, updatedAt: isDateKey(v.updatedAt) ? v.updatedAt : '2026-01-01' };
+}
+
 function list<T>(v: unknown, fn: (x: unknown) => T | null, max = 2000): T[] {
   if (!Array.isArray(v)) return [];
   return v.map(fn).filter((x): x is T => x !== null).slice(-max);
@@ -138,6 +152,7 @@ export function sanitizeState(raw: unknown): AppState | null {
     tasks: list(raw.tasks, cleanTask, 300),
     plan: cleanPlan(raw.plan),
     breaths: list(raw.breaths, cleanBreath, 1000),
+    lifeline: cleanLifeline(raw.lifeline),
   };
 }
 

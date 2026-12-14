@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
-import type { AppState, Assessment, BreathLog, CheckIn, Plan, Profile, Task } from './types';
+import type { AppState, Assessment, BreathLog, CheckIn, Lifeline, Plan, Profile, Task } from './types';
 import { emptyState, loadState, saveBackup, saveState, takeBackup } from './storage';
 import { buildDemoState } from './demo';
 import { hasAnyData } from './scoring';
@@ -15,6 +15,7 @@ type Action =
   | { type: 'plan/set'; plan: Plan }
   | { type: 'plan/toggle'; id: string }
   | { type: 'breath/log'; log: BreathLog }
+  | { type: 'lifeline/save'; lifeline: Lifeline | null }
   | { type: 'replace'; state: AppState }
   | { type: 'reset' };
 
@@ -45,6 +46,8 @@ function reducer(state: AppState, action: Action): AppState {
       };
     case 'breath/log':
       return { ...state, breaths: [...state.breaths, action.log].slice(-1000) };
+    case 'lifeline/save':
+      return { ...state, lifeline: action.lifeline };
     case 'replace':
       return action.state;
     case 'reset':
@@ -101,7 +104,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loadDemo = useCallback(() => {
-    if (!state.demo && hasAnyData(state)) saveBackup(state);
+    // Pelampung pribadi ikut dicek: pengguna bisa saja mengisinya sebelum pernah pindai atau check-in.
+    if (!state.demo && (hasAnyData(state) || state.lifeline)) saveBackup(state);
     dispatch({ type: 'replace', state: buildDemoState(todayKey()) });
   }, [state]);
 

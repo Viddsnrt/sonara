@@ -56,6 +56,7 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 | **Pelampung** | Jalur bantuan: Healing119 (119 ext 8), template pesan ke teman / dosen wali / konselor kampus (salin atau kirim via WhatsApp), grounding 5-4-3-2-1. |
 | **Jaring pengaman** | Deteksi kata kunci krisis di catatan (berjalan di perangkat) langsung menampilkan informasi bantuan. |
 | **Data & privasi** | Tanpa akun. Ekspor/impor JSON, hapus semua data, mode data contoh yang tidak menimpa data asli. |
+| **Pelampung pribadi** | Pesan dari diri sendiri, tiga hal yang membantu, dan dua orang yang bisa dihubungi. Ditulis saat kondisi masih baik, lalu muncul di Radar saat zona turun ke Zona Gelap atau Palung. Hanya tersimpan di perangkat. |
 
 ## Privasi & keamanan
 

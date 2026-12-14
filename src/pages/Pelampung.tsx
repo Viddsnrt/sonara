@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon';
 import { Button, PageHeader, Segmented } from '../components/ui';
 import { useStore } from '../lib/store';
 import { HOTLINE } from '../lib/safety';
+import { LifelineSection } from '../components/Lifeline';
 
 type Who = 'teman' | 'dosen' | 'konselor';
 
@@ -81,6 +82,8 @@ export function Pelampung() {
           Belum tersambung? Antreannya mungkin sedang penuh. Coba lagi sebentar atau pilih jalur lain di situsnya. Kalau keadaannya darurat, jangan menunggu: langsung ke IGD atau fasilitas kesehatan terdekat.
         </p>
       </section>
+
+      <LifelineSection />
 
       <section className="panel" aria-labelledby="talk-title">
         <h2 className="panel-title" id="talk-title">

@@ -55,6 +55,7 @@ export function DataPrivasi() {
     { label: 'check-in', n: state.checkins.length },
     { label: 'tugas', n: state.tasks.length },
     { label: 'sesi napas', n: state.breaths.length },
+    { label: 'pelampung pribadi', n: state.lifeline ? 1 : 0 },
   ];
 
   return (
@@ -93,7 +94,7 @@ export function DataPrivasi() {
             {importError}
           </p>
         )}
-        <p className="field-hint">Ekspor berguna untuk memindahkan data ke perangkat lain. Simpan file-nya baik-baik karena berisi catatan pribadimu.</p>
+        <p className="field-hint">Ekspor berguna untuk memindahkan data ke perangkat lain. Simpan file-nya baik-baik karena berisi catatan pribadimu dan kontak di pelampung pribadi.</p>
       </section>
 
       <section className="panel" aria-labelledby="profile-title">
@@ -179,7 +180,7 @@ export function DataPrivasi() {
         <h2 className="panel-title" id="del-title">
           Hapus semua data
         </h2>
-        <p className="muted">Menghapus semua pindai, check-in, catatan, tugas, dan rencana dari perangkat ini. Tidak bisa dibatalkan.</p>
+        <p className="muted">Menghapus semua pindai, check-in, catatan, tugas, rencana, dan pelampung pribadi dari perangkat ini. Tidak bisa dibatalkan.</p>
         <Button variant="danger" icon="hapus" onClick={() => setConfirmReset(true)}>
           Hapus semua data
         </Button>

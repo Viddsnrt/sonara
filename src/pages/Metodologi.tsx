@@ -130,6 +130,16 @@ export function Metodologi() {
       </section>
 
       <section>
+        <h2>Ramalan arus 7 hari</h2>
+        <p>
+          Ramalan dimulai dari rata-rata 3 check-in terakhir (maksimal 7 hari ke belakang). Untuk setiap hari ke depan, beban kuliah dihitung dari 50% rata-rata beban yang terasa dan 50% jam tugas di Peta arus pada hari itu. Kelelahan dianggap menumpuk: bila rata-rata tidur kurang dari 6 jam, energi turun 0,2 poin per hari dan suasana hati 0,1 poin; bila tidur 7 jam atau lebih, keduanya pulih dengan laju yang sama. Indeks tekanan tiap hari lalu dihitung dengan rumus check-in yang sama.
+        </p>
+        <p>
+          Skenario “bagaimana jika” mengubah jam tidur, jam layar hiburan, dan jam tugas yang dicicil hari ini (dikurangkan dari tugas dengan tenggat paling dekat). Ramalan ini perkiraan sederhana untuk membantu mengambil keputusan, bukan kepastian.
+        </p>
+      </section>
+
+      <section>
         <h2>AI dan privasi</h2>
         <p>
           Rencana naik bisa disusun oleh model Gemini melalui fungsi server. Kunci API hanya ada di server. AI <strong>hanya</strong> menerima zona, skor, nilai 6 dimensi, kode sinyal, dan ringkasan jam tugas. Nama, catatan, dan judul tugas tidak pernah dikirim. Fitur ini hanya aktif bila pengguna mengizinkan, dan pengguna dapat melihat persis data yang dikirim.

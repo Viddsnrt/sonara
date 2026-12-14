@@ -7,7 +7,7 @@ import { go } from '../lib/router';
 const FACTS = [
   {
     stat: '43,4%',
-    text: 'pengguna internet Indonesia online 4–6 jam sehari, dan 18,8% lainnya lebih dari 7 jam. Jam layar yang panjang sering menggeser jam tidur.',
+    text: 'pengguna internet Indonesia online 4–6 jam sehari, dan 18,8% lainnya 7 jam atau lebih. Jam layar yang panjang sering menggeser jam tidur.',
     source: 'Survei APJII 2026',
     href: 'https://databoks.katadata.co.id/en/technology-telecommunications/statistics/6a0fb8fa2b785/how-long-do-indonesians-spend-online-in-a-day-heres-the-survey',
   },
@@ -19,7 +19,7 @@ const FACTS = [
   },
   {
     stat: '119 ext 8',
-    text: 'layanan konseling Healing119 Kemenkes kebanjiran pengakses pada September–Oktober 2026 sampai fitur chat-nya perlu diperbaiki. Deteksi dini membantu masalah tertangani sebelum menjadi krisis.',
+    text: 'layanan konseling Healing119 Kemenkes kebanjiran pengakses, sempat sampai 2 ribu kunjungan sehari, hingga fitur chat-nya perlu diperbaiki. Deteksi dini membantu masalah tertangani sebelum menjadi krisis.',
     source: 'detikHealth, 7 Oktober 2026',
     href: 'https://health.detik.com/berita-detikhealth/d-8696859/kemenkes-fitur-chat-healing-119-lagi-perbaikan-antrean-layanan-kesehatan-mental-melonjak',
   },

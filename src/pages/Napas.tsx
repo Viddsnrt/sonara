@@ -13,20 +13,20 @@ interface Phase {
 const PATTERNS: Record<PatternKey, { name: string; desc: string; phases: Phase[] }> = {
   kotak: {
     name: 'Napas kotak 4-4-4-4',
-    desc: 'Tarik, tahan, hembuskan, tahan, masing-masing 4 hitungan. Membantu fokus kembali saat panik menjelang deadline.',
+    desc: 'Tarik, tahan, embuskan, tahan, masing-masing 4 hitungan. Membantu fokus kembali saat panik menjelang deadline.',
     phases: [
       { label: 'Tarik napas', sec: 4, scale: 1 },
       { label: 'Tahan', sec: 4, scale: 1 },
-      { label: 'Hembuskan', sec: 4, scale: 0.55 },
+      { label: 'Embuskan', sec: 4, scale: 0.55 },
       { label: 'Tahan', sec: 4, scale: 0.55 },
     ],
   },
   panjang: {
-    name: 'Hembus panjang 4-6',
-    desc: 'Tarik 4 hitungan, hembuskan pelan 6 hitungan. Hembusan yang lebih panjang membantu tubuh beralih ke mode tenang.',
+    name: 'Embus panjang 4-6',
+    desc: 'Tarik 4 hitungan, embuskan pelan 6 hitungan. Embusan yang lebih panjang membantu tubuh beralih ke mode tenang.',
     phases: [
       { label: 'Tarik napas', sec: 4, scale: 1 },
-      { label: 'Hembuskan', sec: 6, scale: 0.55 },
+      { label: 'Embuskan', sec: 6, scale: 0.55 },
     ],
   },
 };
@@ -94,7 +94,7 @@ export function Napas() {
 
   return (
     <div className="page page-narrow">
-      <PageHeader title="Naik ke permukaan" lead="Latihan napas singkat untuk menurunkan tekanan sebelum lanjut belajar. Ikuti lingkaran: membesar saat menarik napas, mengecil saat menghembuskan." />
+      <PageHeader title="Naik ke permukaan" lead="Latihan napas singkat untuk menurunkan tekanan sebelum lanjut belajar. Ikuti lingkaran: membesar saat menarik napas, mengecil saat mengembuskan." />
 
       {!started && (
         <div className="breath-setup">

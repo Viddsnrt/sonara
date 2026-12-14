@@ -1,0 +1,128 @@
+/* Momen menyelam: transisi dari kuis ke hasil pindai */
+
+.selam {
+  position: relative;
+  width: min(680px, 100%);
+  min-height: min(560px, 72vh);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #0f2b33;
+  isolation: isolate;
+}
+.selam.is-gelap {
+  color: #eaf6f3;
+}
+
+/* Kolom air setinggi 5x kotak; posisinya bergeser mengikuti kedalaman. */
+.selam-air {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, #bdebe1 0%, #6fb3c6 25%, #2c5f8a 50%, #152c58 75%, #070f26 100%);
+  background-size: 100% 500%;
+  background-position: 50% var(--selam, 0%);
+}
+
+.selam-gelembung {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.selam-gelembung span {
+  position: absolute;
+  bottom: -12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  animation: selam-naik 1.6s linear infinite;
+}
+.selam-gelembung span:nth-child(3n) {
+  width: 11px;
+  height: 11px;
+}
+@keyframes selam-naik {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(-1 * min(560px, 72vh) - 24px));
+    opacity: 0;
+  }
+}
+
+.selam-isi {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+.selam-kicker {
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  opacity: 0.85;
+}
+.selam-meter {
+  font-size: clamp(3.25rem, 14vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.selam-meter span {
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.selam-zona {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.selam-lewati {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  cursor: pointer;
+}
+.selam-lewati:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.selam-lewati:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Hasil muncul pelan setelah sampai di kedalaman. */
+.result.is-tiba {
+  animation: selam-tiba 0.55s var(--ease) both;
+}
+@keyframes selam-tiba {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selam-gelembung span,
+  .result.is-tiba {
+    animation: none;
+  }
+}

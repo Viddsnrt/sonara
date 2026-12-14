@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Icon, Logo } from '../components/Icon';
 import { Button, HelpBanner, NavButton } from '../components/ui';
 import { DepthGauge } from '../components/charts';
+import { DiveDescent, prefersReducedMotion } from '../components/Selam';
 import { useStore } from '../lib/store';
 import { CBI_CANT_GO_ON_INDEX, CBI_ITEMS, CBI_OPTIONS, scoreCbi } from '../lib/cbi';
 import { depthMeters, ZONES, zoneOf } from '../lib/scoring';
@@ -21,6 +22,7 @@ export function Onboarding() {
   const [answers, setAnswers] = useState<(number | null)[]>(() => Array(CBI_ITEMS.length).fill(null));
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Assessment | null>(null);
+  const [diving, setDiving] = useState(false);
   const finishing = useRef(false);
 
   const startQuiz = (e: FormEvent) => {
@@ -50,6 +52,7 @@ export function Onboarding() {
       });
       dispatch({ type: 'assessment/add', assessment: a });
       setResult(a);
+      setDiving(!prefersReducedMotion());
       setStep('hasil');
     },
     [dispatch, exitDemo, nama, prodi, rescan, semester, state.demo, today],
@@ -85,7 +88,7 @@ export function Onboarding() {
 
   useEffect(() => {
     document.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
-  }, [step, index]);
+  }, [step, index, diving]);
 
   return (
     <div className="onboard">
@@ -187,19 +190,19 @@ export function Onboarding() {
           </div>
         )}
 
-        {step === 'hasil' && result && <Result result={result} />}
+        {step === 'hasil' && result && (diving ? <DiveDescent score={result.total} onDone={() => setDiving(false)} /> : <Result result={result} arrived />)}
       </main>
     </div>
   );
 }
 
-function Result({ result }: { result: Assessment }) {
+function Result({ result, arrived = false }: { result: Assessment; arrived?: boolean }) {
   const zone = ZONES[zoneOf(result.total)];
   const meters = depthMeters(result.total);
   const needsHelp = result.answers[CBI_CANT_GO_ON_INDEX] >= 3 || result.total >= 75;
 
   return (
-    <div className="onboard-card result">
+    <div className={`onboard-card result${arrived ? ' is-tiba' : ''}`}>
       <div className="result-grid">
         <DepthGauge score={result.total} />
         <div>

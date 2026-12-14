@@ -83,5 +83,14 @@ export function buildDemoState(today: string): AppState {
       { date: addDays(today, -9), seconds: 60 },
       { date: addDays(today, -4), seconds: 120 },
     ],
+    lifeline: {
+      helps: ['Jalan sore keliling kampus', 'Telepon Mama sebentar', 'Main gitar 15 menit'],
+      contacts: [
+        { name: 'Dimas (teman sekamar)', phone: '' },
+        { name: 'Kak Rina (kakak)', phone: '' },
+      ],
+      message: 'Raka, kamu pernah lewat UAS semester 3 waktu rasanya mustahil. Pelan-pelan, satu tugas dulu. Tidur itu bukan buang waktu, dan kamu tidak harus menanggung ini sendirian.',
+      updatedAt: addDays(today, -18),
+    },
   };
 }

@@ -1,0 +1,98 @@
+/* Pelampung pribadi: pesan dari diri sendiri */
+
+.lifeline-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--r-xl);
+  border: 2px solid var(--lure);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--lure) 16%, transparent), transparent 55%),
+    var(--surface);
+}
+.lifeline-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.lifeline-kicker svg {
+  color: var(--lure);
+  flex: none;
+}
+.lifeline-message {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--lure);
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  font-weight: 650;
+  font-style: italic;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  max-width: 60ch;
+}
+.lifeline-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-bottom: 0.4rem;
+}
+.lifeline-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lifeline-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.lifeline-edit {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.lifeline-prompt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 0.8rem;
+  align-items: start;
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-lg);
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+}
+.lifeline-prompt > svg {
+  color: var(--lure);
+  margin-top: 0.1rem;
+}
+.lifeline-prompt .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.lifeline-form {
+  display: grid;
+  gap: 1.2rem;
+}
+.lifeline-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.lifeline-section .panel-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}

@@ -76,6 +76,26 @@ export interface BreathLog {
   seconds: number;
 }
 
+export interface LifelineContact {
+  name: string;
+  /** Nomor WhatsApp (opsional). */
+  phone: string;
+}
+
+/**
+ * Pelampung pribadi: pegangan yang ditulis pengguna sendiri saat kondisinya masih baik,
+ * lalu ditampilkan kembali saat zonanya turun ke Zona Gelap atau Palung.
+ */
+export interface Lifeline {
+  /** Maksimal 3 hal yang biasanya membantu. */
+  helps: string[];
+  /** Maksimal 2 orang yang bisa dihubungi. */
+  contacts: LifelineContact[];
+  /** Pesan untuk diri sendiri saat sedang berat. */
+  message: string;
+  updatedAt: string; // YYYY-MM-DD
+}
+
 export interface AppState {
   version: 1;
   demo: boolean;
@@ -85,4 +105,5 @@ export interface AppState {
   tasks: Task[];
   plan: Plan | null;
   breaths: BreathLog[];
+  lifeline: Lifeline | null;
 }

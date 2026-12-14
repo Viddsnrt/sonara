@@ -6,6 +6,7 @@ import { useStore } from '../lib/store';
 import { computeStatus, currentDims, detectSignals, hasAnyData, trend, ZONES, type SignalLevel } from '../lib/scoring';
 import { formatLong, formatNumber, relativeDay } from '../lib/date';
 import { go } from '../lib/router';
+import { LifelineSlot } from '../components/Lifeline';
 
 const LEVEL_LABEL: Record<SignalLevel, string> = { tinggi: 'Tinggi', waspada: 'Waspada', perhatian: 'Perhatian' };
 
@@ -103,6 +104,7 @@ export function Dashboard() {
       </section>
 
       {showHelp && <HelpBanner />}
+      <LifelineSlot />
 
       <div className="dash-grid">
         <section className="panel" aria-labelledby="signals-title">

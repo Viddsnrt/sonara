@@ -1684,6 +1684,10 @@ body[data-zone='palung'] .help-banner-icon {
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
+.sos-note {
+  margin-top: 0.9rem;
+  font-size: var(--fs-sm);
+}
 .sos-list {
   display: grid;
   gap: 0.6rem;

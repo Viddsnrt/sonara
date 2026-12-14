@@ -63,7 +63,7 @@ export function Pelampung() {
               <Icon name="pesan" size={22} />
               <span>
                 <strong>Buka {HOTLINE.webLabel}</strong>
-                <span>Layanan dukungan psikologis awal dari Kemenkes, termasuk pilihan telepon lewat situsnya.</span>
+                <span>Pertolongan pertama psikologis dari Kemenkes, lewat panggilan suara atau chat WhatsApp di situsnya. Tidak perlu mendaftar.</span>
               </span>
             </a>
           </li>
@@ -77,6 +77,9 @@ export function Pelampung() {
             </div>
           </li>
         </ul>
+        <p className="sos-note">
+          Belum tersambung? Antreannya mungkin sedang penuh. Coba lagi sebentar atau pilih jalur lain di situsnya. Kalau keadaannya darurat, jangan menunggu: langsung ke IGD atau fasilitas kesehatan terdekat.
+        </p>
       </section>
 
       <section className="panel" aria-labelledby="talk-title">

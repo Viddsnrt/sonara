@@ -140,6 +140,17 @@ export function Metodologi() {
       </section>
 
       <section>
+        <h2>Temuan dari kedalamanmu</h2>
+        <p>
+          Sonara mencari kebiasaan yang paling terasa membantu tiap pengguna dari check-in 60 hari terakhir. Ada lima kebiasaan yang diperiksa: tidur 7 jam atau lebih, layar hiburan paling lama 3 jam, ngobrol dengan orang lain, bergerak minimal 20 menit, dan latihan napas minimal 1 menit. Untuk setiap kebiasaan, hari check-in dibagi dua (hari kebiasaan itu terjadi dan hari tidak terjadi), lalu rata-rata energi dan suasana hati kedua kelompok dibandingkan pada skala 0–100.
+        </p>
+        <p>
+          Yang dibandingkan sengaja energi dan suasana hati, bukan indeks tekanan. Tidur, layar, koneksi, dan gerak sudah ikut dihitung di indeks tekanan, sehingga hasilnya akan berputar: tidur cukup pasti membuat indeks turun. Temuan baru ditampilkan setelah ada minimal 10 check-in, tiap kelompok minimal 4 hari, dan selisihnya minimal 8 poin. Paling banyak tiga temuan ditampilkan. Kebiasaan dengan selisih terbesar ditaruh paling atas di Rencana naik yang disusun aturan Sonara.
+        </p>
+        <p>Ini pola dari data pribadi, bukan bukti sebab-akibat: hari tidur cukup bisa saja juga hari dengan tugas yang lebih ringan. Semua dihitung di perangkat dan tidak dikirim ke AI.</p>
+      </section>
+
+      <section>
         <h2>AI dan privasi</h2>
         <p>
           Rencana naik bisa disusun oleh model Gemini melalui fungsi server. Kunci API hanya ada di server. AI <strong>hanya</strong> menerima zona, skor, nilai 6 dimensi, kode sinyal, dan ringkasan jam tugas. Nama, catatan, dan judul tugas tidak pernah dikirim. Fitur ini hanya aktif bila pengguna mengizinkan, dan pengguna dapat melihat persis data yang dikirim.

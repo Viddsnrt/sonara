@@ -131,7 +131,10 @@ export function Napas() {
           ) : started ? (
             <>
               <span className="breath-phase">{phase.label}</span>
-              <span className="breath-count">{phaseLeft}</span>
+              {/* Hitungan tidak dibacakan tiap detik supaya pembaca layar hanya menyebut pergantian fase. */}
+              <span className="breath-count" aria-hidden="true">
+                {phaseLeft}
+              </span>
             </>
           ) : (
             <>

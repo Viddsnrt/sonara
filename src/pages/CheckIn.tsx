@@ -153,7 +153,11 @@ export function CheckIn() {
           </span>
         </label>
 
-        {crisis && <HelpBanner />}
+        {crisis && (
+          <div role="alert">
+            <HelpBanner />
+          </div>
+        )}
 
         <div className="checkin-footer">
           <div className="checkin-preview" aria-live="polite">

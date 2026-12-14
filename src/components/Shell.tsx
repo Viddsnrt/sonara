@@ -47,11 +47,12 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
           <span className="brand-name">Sonara</span>
         </a>
 
-        <button type="button" className="rail-depth" onClick={() => go('/radar')} aria-label={status.score == null ? 'Kedalaman belum diukur' : `Kedalaman ${formatNumber(status.meters)} meter, ${zone.name}`}>
+        <button type="button" className="rail-depth" onClick={() => go('/radar')}>
           <span className="rail-depth-ruler" aria-hidden="true">
             <span className="rail-depth-dot" style={{ top: `${status.score ?? 0}%` }} />
           </span>
           <span className="rail-depth-text">
+            <span className="sr-only">Kedalaman: </span>
             <span className="rail-depth-m">{status.score == null ? '—' : `${formatNumber(status.meters)} m`}</span>
             <span className="rail-depth-z">{status.score == null ? 'Belum diukur' : zone.name}</span>
           </span>
@@ -82,7 +83,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
           <span className="brand-name">Sonara</span>
         </a>
         <div className="topbar-right">
-          <span className="topbar-depth" aria-label={status.score == null ? 'Kedalaman belum diukur' : `Kedalaman ${formatNumber(status.meters)} meter`}>
+          <span className="topbar-depth">
+            <span className="sr-only">Kedalaman: </span>
             {status.score == null ? 'Belum diukur' : `${formatNumber(status.meters)} m`}
           </span>
           <a className="icon-btn" href="#/data" aria-label="Data & privasi">

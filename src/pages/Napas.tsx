@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, NavButton, PageHeader, Segmented } from '../components/ui';
+import { Button, NavButton, PageHeader, Segmented, Toggle } from '../components/ui';
 import { useStore } from '../lib/store';
+import { bisaBersuara, mulaiLaut, type Laut } from '../lib/laut';
 
 type PatternKey = 'kotak' | 'panjang';
 
@@ -44,7 +45,9 @@ export function Napas() {
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0); // ms
   const [finished, setFinished] = useState(false);
+  const [sound, setSound] = useState(false);
   const logged = useRef(false);
+  const laut = useRef<Laut | null>(null);
 
   const phases = PATTERNS[pattern].phases;
   const cycle = phases.reduce((s, p) => s + p.sec, 0) * 1000;
@@ -81,6 +84,21 @@ export function Napas() {
     }
   }, [elapsed, duration, running, dispatch, today, toast]);
 
+  // Suara hanya hidup selama latihan berjalan; jeda, selesai, atau pindah halaman mematikannya.
+  useEffect(() => {
+    if (!running || !sound) return;
+    laut.current = mulaiLaut();
+    return () => {
+      laut.current?.berhenti();
+      laut.current = null;
+    };
+  }, [running, sound]);
+
+  // Ombak mendekat saat lingkaran membesar, menjauh saat mengecil.
+  useEffect(() => {
+    if (running && sound) laut.current?.ikutiNapas(phase.scale === 1, phase.sec);
+  }, [running, sound, phase]);
+
   const reset = () => {
     setRunning(false);
     setElapsed(0);
@@ -109,6 +127,10 @@ export function Napas() {
           />
           <Segmented label="Durasi" name="duration" value={duration} onChange={setDuration} options={DURATIONS} columns={3} />
         </div>
+      )}
+
+      {bisaBersuara() && !finished && (
+        <Toggle checked={sound} onChange={setSound} label="Suara ombak" hint="Ombak mendekat saat kamu menarik napas dan menjauh saat mengembuskan. Dibuat langsung di perangkatmu." />
       )}
 
       <div className={`breath-stage${running ? ' is-running' : ''}`}>

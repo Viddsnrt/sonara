@@ -1,0 +1,132 @@
+/* Ramalan arus: perkiraan tekanan 7 hari + skenario */
+
+.ramalan {
+  display: grid;
+  gap: 1rem;
+}
+
+.dive-future-bg {
+  fill: var(--surface-2);
+  opacity: 0.55;
+}
+.dive-future-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink-3);
+}
+.dive-future {
+  fill: none;
+  stroke: var(--lure);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dive-dot.is-future {
+  fill: var(--surface);
+  stroke: var(--lure);
+}
+.dive-dot.is-future.is-peak {
+  fill: var(--lure);
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}
+.dive-peak-label {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--lure);
+  font-variant-numeric: tabular-nums;
+}
+
+.ramalan-box {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.ramalan-box.is-deep {
+  border-color: color-mix(in srgb, var(--lure) 55%, var(--line));
+}
+.ramalan-headline {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.ramalan-headline svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--lure);
+}
+.ramalan-sub {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.ramalan-sliders {
+  display: grid;
+  gap: 0.9rem;
+}
+@media (min-width: 900px) {
+  .ramalan-sliders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+.ramalan-sliders .field-label {
+  font-size: var(--fs-sm);
+}
+.ramalan-sliders .range-out {
+  min-width: 4.6rem;
+  font-size: var(--fs-sm);
+}
+.ramalan-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+.ramalan-result.is-better {
+  border-color: var(--glow);
+}
+.ramalan-result.is-worse {
+  border-color: var(--danger);
+}
+.ramalan-result-num {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ramalan-result.is-better .ramalan-result-num {
+  color: var(--glow);
+}
+.ramalan-reset {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding: 0.2rem 0;
+}
+.ramalan-note,
+.ramalan-empty {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+.ramalan-empty svg {
+  flex: none;
+  margin-top: 0.2rem;
+}

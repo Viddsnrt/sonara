@@ -4,7 +4,7 @@ import { DIMS, ZONES, ZONE_ORDER, DAILY_LIMIT_HOURS, type DayLoad, type TrendPoi
 import { formatDayMonth, formatNumber, formatShort, formatWeekdayNarrow, parseKey } from '../lib/date';
 
 /** Lebar elemen sebenarnya, supaya teks grafik tetap berukuran asli di HP maupun laptop. */
-function useWidth<T extends HTMLElement>(fallback: number) {
+export function useWidth<T extends HTMLElement>(fallback: number) {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(fallback);
   useEffect(() => {

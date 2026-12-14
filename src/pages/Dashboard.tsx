@@ -1,6 +1,7 @@
 import { Icon } from '../components/Icon';
 import { Button, Empty, HelpBanner, NavButton, PageHeader } from '../components/ui';
-import { DepthGauge, DiveProfile, RadarChart, SleepStrip } from '../components/charts';
+import { DepthGauge, RadarChart } from '../components/charts';
+import { RamalanArus } from '../components/RamalanArus';
 import { useStore } from '../lib/store';
 import { computeStatus, currentDims, detectSignals, hasAnyData, trend, ZONES, type SignalLevel } from '../lib/scoring';
 import { formatLong, formatNumber, relativeDay } from '../lib/date';
@@ -147,12 +148,10 @@ export function Dashboard() {
 
       <section className="panel" aria-labelledby="dive-title">
         <div className="panel-head">
-          <h2 className="panel-title" id="dive-title">Profil selam 14 hari</h2>
+          <h2 className="panel-title" id="dive-title">Profil selam & ramalan arus</h2>
           <span className="panel-meta">Makin ke bawah, makin tinggi tekanannya</span>
         </div>
-        <DiveProfile points={points} />
-        <p className="strip-label">Jam tidur</p>
-        <SleepStrip points={points} />
+        <RamalanArus points={points} />
         {status.cbi && (
           <p className="caption">
             Pindai burnout terakhir {relativeDay(status.cbi.date, today)}.{' '}

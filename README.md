@@ -9,6 +9,18 @@
 - 🏆 Web Application Competition **Techcomfest 2027**: *Dive into the Ultimate Tech Core of Digital Innovation*
 - 🎯 **Sub-Tema 3: Smart Lifestyle & Digital Wellbeing**, mendukung **SDG 3: Good Health and Well-being** (target 3.4: meningkatkan kesehatan mental dan kesejahteraan)
 
+## Tampilan
+
+Semua gambar diambil dari aplikasi Sonara sendiri dengan data contoh fiktif.
+
+![Halaman landing Sonara dengan ilustrasi kolom laut dari permukaan sampai palung](docs/gambar/landing.png)
+
+![Radar dengan data contoh di Zona Gelap: kedalaman 3.040 m, sinyal sonar, dan radar 6 dimensi](docs/gambar/radar.png)
+
+| Check-in harian | Peta arus | Rencana naik |
+|---|---|---|
+| ![Check-in harian di HP dengan perkiraan tekanan langsung](docs/gambar/checkin.png) | ![Peta arus di HP dengan grafik jam kerja per hari](docs/gambar/arus.png) | ![Rencana naik di HP berisi tiga langkah kecil](docs/gambar/rencana-naik.png) |
+
 ---
 
 ## Masalah

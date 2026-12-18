@@ -4,8 +4,9 @@
 
 **Sonara** adalah aplikasi web yang membantu mahasiswa mengenali tanda burnout akademik sejak dini. Lewat pindai burnout 2 menit dan check-in harian 30 detik, Sonara memetakan seberapa “dalam” tekanan kuliah sudah menarik penggunanya, lalu memberi langkah kecil untuk naik kembali ke permukaan.
 
-- 🌐 **Web:** `https://GANTI-DENGAN-LINK-VERCEL.vercel.app`
-- 🎬 **Video demo:** `GANTI-DENGAN-LINK-GOOGLE-DRIVE`
+- 🌐 **Web:** [sonara-eosin-ten.vercel.app](https://sonara-eosin-ten.vercel.app)
+- 🎬 **Video demo (4 menit):** [Google Drive: VideoDemoSONARA_CIPELIPAMPAM](https://drive.google.com/drive/folders/1r_Ax66rsd-cPpp2Pd6j_JHZpWuOlXU5x?usp=sharing)
+- 💻 **Kode sumber:** [github.com/Viddsnrt/sonara](https://github.com/Viddsnrt/sonara)
 - 🏆 Web Application Competition **Techcomfest 2027**: *Dive into the Ultimate Tech Core of Digital Innovation*
 - 🎯 **Sub-Tema 3: Smart Lifestyle & Digital Wellbeing**, mendukung **SDG 3: Good Health and Well-being** (target 3.4: meningkatkan kesehatan mental dan kesejahteraan)
 
@@ -47,9 +48,10 @@ Sonara bekerja seperti **sonar**: memancarkan sinyal kecil setiap hari dan memba
 | Fitur | Fungsi |
 |---|---|
 | **Tur 60 detik** | Tur terpandu dari landing yang menyorot fitur utama dengan data contoh. Bisa dijeda, dijalankan dengan keyboard, dan ditutup kapan saja. |
-| **Pindai burnout** | 12 pertanyaan dari *Copenhagen Burnout Inventory – Student Version* (burnout pribadi & burnout karena kuliah). |
+| **Pindai burnout** | 12 pertanyaan dari *Copenhagen Burnout Inventory – Student Version* (burnout pribadi & burnout karena kuliah). Hasilnya dibuka dengan *momen menyelam*: layar turun dari permukaan ke kedalaman hasil (bisa dilewati, dan otomatis nonaktif bila pengguna memilih kurangi gerak). |
 | **Check-in harian** | 7 pertanyaan (energi, suasana hati, tidur, waktu layar hiburan, beban kuliah, koneksi sosial, gerak) dengan pratinjau indeks tekanan secara langsung. |
 | **Radar** | Kedalaman gabungan, radar 6 dimensi, *profil selam* 14 hari (grafik tekanan yang digambar ke bawah seperti grafik penyelam), dan strip jam tidur. |
+| **Ramalan arus** | Perkiraan tekanan 7 hari ke depan dari pola check-in dan tenggat di Peta arus, dengan slider skenario *bagaimana jika* (tidur lebih lama, layar lebih sedikit, tugas dicicil). |
 | **Sinyal sonar** | Peringatan dini berbasis aturan: kurang tidur beruntun, tekanan naik, suasana hati turun, deadline menumpuk, isolasi sosial, waktu layar tinggi, skor burnout tinggi. |
 | **Peta arus** | Daftar tugas + estimasi jam. Jam kerja disebar sampai tenggat untuk menunjukkan hari yang melewati batas sehat 5 jam. |
 | **Rencana naik** | 3 langkah kecil per hari, disusun **AI (Gemini)** atau aturan lokal bila AI tidak tersedia. Pengguna bisa melihat persis data yang dikirim ke AI. |
@@ -158,9 +160,10 @@ Sesuai ketentuan lomba, tim menyatakan bahwa AI dipakai sebagai alat bantu dalam
 
 | Nama | Peran |
 |---|---|
-| GANTI NAMA KETUA | Ketua tim |
-| GANTI NAMA ANGGOTA | Anggota |
+| David Gian Filbert Sinurat ([Viddsnrt](https://github.com/Viddsnrt)) | Ketua tim: fondasi aplikasi, pindai & radar, ramalan arus, momen menyelam, deploy |
+| Arjuna Melix Sihombing ([Arjunamelix](https://github.com/Arjunamelix)) | Anggota: aksesibilitas & kinerja, pelampung pribadi, tur 60 detik, suara ombak, temuan dari kedalamanmu |
 
-Institusi: GANTI NAMA KAMPUS
+Nama tim: **CIPELIPAMPAM**  
+Institusi: **Institut Teknologi Del**, Program Studi Teknologi Rekayasa Perangkat Lunak
 
 Alur kerja tim (branch, pull request, review, dan aturan lomba yang dijaga di setiap perubahan) ada di [CONTRIBUTING.md](CONTRIBUTING.md).

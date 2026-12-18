@@ -160,8 +160,8 @@ Sesuai ketentuan lomba, tim menyatakan bahwa AI dipakai sebagai alat bantu dalam
 
 | Nama | Peran |
 |---|---|
-| David Gian Filbert Sinurat ([Viddsnrt](https://github.com/Viddsnrt)) | Ketua tim: fondasi aplikasi, pindai & radar, ramalan arus, momen menyelam, deploy |
-| Arjuna Melix Sihombing ([Arjunamelix](https://github.com/Arjunamelix)) | Anggota: aksesibilitas & kinerja, pelampung pribadi, tur 60 detik, suara ombak, temuan dari kedalamanmu |
+| David Gian Filbert Sinurat ([Viddsnrt](https://github.com/Viddsnrt)) | Ketua tim: fondasi aplikasi dan pindai & radar|
+| Arjuna Melix Sihombing ([Arjunamelix](https://github.com/Arjunamelix)) | Anggota: aksesibilitas & kinerja dan temuan dari kedalaman|
 
 Nama tim: **CIPELIPAMPAM**  
 Institusi: **Institut Teknologi Del**, Program Studi Teknologi Rekayasa Perangkat Lunak
